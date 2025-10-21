@@ -1,0 +1,56 @@
+<div class="home-container">
+  <nav class="navbar">
+    <div class="nav-content">
+      <h1>AngularJWT App</h1>
+      <div class="nav-user">
+        @if (currentUser()) {
+          <span class="user-name">Bienvenido, {{ currentUser()!.name }}</span>
+          <button class="btn btn-logout" (click)="logout()">Cerrar Sesión</button>
+        }
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="welcome-card">
+      <div class="icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+          <path d="M2 17l10 5 10-5"></path>
+          <path d="M2 12l10 5 10-5"></path>
+        </svg>
+      </div>
+
+      <h2>¡Bienvenido a AngularJWT!</h2>
+
+      @if (currentUser()) {
+        <div class="user-info">
+          <p><strong>Nombre:</strong> {{ currentUser()!.name }}</p>
+          <p><strong>Email:</strong> {{ currentUser()!.email }}</p>
+          <p><strong>ID:</strong> {{ currentUser()!.id }}</p>
+        </div>
+      }
+
+      <div class="features">
+        <h3>Características implementadas:</h3>
+        <ul>
+          <li>Autenticación con JWT (JSON Web Tokens)</li>
+          <li>Login y registro de usuarios</li>
+          <li>Protección de rutas con guards</li>
+          <li>Interceptor HTTP para tokens automáticos</li>
+          <li>Gestión de sesión persistente</li>
+          <li>Componentes standalone de Angular 20</li>
+        </ul>
+      </div>
+
+      <div class="info-box">
+        <h4>Información del proyecto:</h4>
+        <p>
+          Esta aplicación es una demostración de autenticación JWT en Angular 20.
+          Utiliza las últimas características de Angular como standalone components,
+          signals, y el nuevo sistema de control flow.
+        </p>
+      </div>
+    </div>
+  </main>
+</div>
